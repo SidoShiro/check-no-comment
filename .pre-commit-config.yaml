@@ -1,0 +1,21 @@
+repos:
+  - repo: local
+    hooks:
+      - id: cargo-fmt
+        name: cargo fmt
+        entry: cargo fmt -- --check
+        language: system
+        types: [rust]
+        pass_filenames: false
+      - id: cargo-clippy
+        name: cargo clippy
+        entry: cargo clippy --all-targets -- -D warnings
+        language: system
+        types: [rust]
+        pass_filenames: false
+      - id: cargo-clippy-no-panic
+        name: cargo clippy no unwrap/expect
+        entry: cargo clippy --lib --bins -- -D clippy::unwrap_used -D clippy::expect_used
+        language: system
+        types: [rust]
+        pass_filenames: false
